@@ -33,6 +33,7 @@ import SuperAdminExperts from './features/consultations/pages/SuperAdminExperts'
 import SuperAdminReferrals from './features/referrals/pages/SuperAdminReferrals';
 import SuperAdminCoupons from './features/coupons/pages/SuperAdminCoupons';
 import ReferralLanding from './features/referrals/pages/ReferralLanding';
+import DownloadPage from './features/download/DownloadPage';
 // LiveKit is large; load it only when an expert opens a call.
 const ExpertCall = lazy(() => import('./features/consultations/pages/ExpertCall'));
 import CreatorDashboard from './pages/creator/Dashboard';
@@ -180,6 +181,8 @@ const App = () => (
                         </Route>
 
                         {/* AUTH */}
+                        {/* App download page behind the T-shirt QR code. Standalone: no site header/footer. */}
+                        <Route path="/download" element={<DownloadPage />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/signup" element={<Signup />} />
                         <Route path="/forgot-password" element={<ForgotPassword />} />
