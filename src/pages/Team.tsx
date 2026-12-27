@@ -124,7 +124,8 @@ const Team = () => {
                         </div>
                     </FadeInSection>
 
-                    {/* Kanapala Amulya: Consultant Clinical Nutritionist */}
+                    {/* Kanapala Amulya: Consultant Clinical Nutritionist — hidden for now.
+                       When re-enabling, flip Ajay's card back to md:flex-row-reverse / md:bg-gradient-to-l so the cards keep alternating.
                     <FadeInSection delay={0.3} className="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden shadow-xl shadow-gray-200/50 border border-gray-100 flex flex-col md:flex-row transform hover:-translate-y-1 transition-transform duration-300">
                         <div className="md:w-2/5 relative bg-indigo-50 min-h-[320px]">
                             <img
@@ -152,17 +153,17 @@ const Team = () => {
                                 </p>
                             </div>
                         </div>
-                    </FadeInSection>
+                    </FadeInSection> */}
 
                     {/* Ajay Medidhi: Product & Technology Lead */}
-                    <FadeInSection delay={0.45} className="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden shadow-xl shadow-gray-200/50 border border-gray-100 flex flex-col md:flex-row-reverse transform hover:-translate-y-1 transition-transform duration-300">
+                    <FadeInSection delay={0.3} className="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden shadow-xl shadow-gray-200/50 border border-gray-100 flex flex-col md:flex-row transform hover:-translate-y-1 transition-transform duration-300">
                         <div className="md:w-2/5 relative bg-indigo-50 min-h-[320px]">
                             <img
                                 src="/images/ajay.webp"
                                 alt="Ajay Medidhi"
                                 className="absolute inset-0 w-full h-full object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:bg-gradient-to-l md:from-transparent md:to-black/10"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/10"></div>
                         </div>
                         <div className="md:w-3/5 p-8 md:p-12">
                             <div className="mb-6">

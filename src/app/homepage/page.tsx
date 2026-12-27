@@ -10,7 +10,8 @@ import MeetVita from '@/components/homepage/MeetVita';
 import WellnessTeamSection from '@/components/homepage/WellnessTeamSection';
 import ClinicalCredibility from '@/components/homepage/ClinicalCredibility';
 import TestimonialSection from '@/components/homepage/TestimonialSection';
-import LaunchOfferSection from '@/components/homepage/LaunchOfferSection';
+// Hidden 2026-12-27: launch offer ("Upgrade to Individual Pro"). Uncomment here and below to show it again.
+// import LaunchOfferSection from '@/components/homepage/LaunchOfferSection';
 import CTASection from '@/components/homepage/CTASection';
 import FlowingDivider from '@/components/homepage/FlowingDivider';
 import ProgramQuickNav from '@/components/homepage/ProgramQuickNav';
@@ -62,7 +63,7 @@ const Index = () => {
                 <ClinicalCredibility />
                 */}
                 <TestimonialSection />
-                <LaunchOfferSection />
+                {/* <LaunchOfferSection /> */}
                 <CTASection />
             </main>
             <ProgramQuickNav />

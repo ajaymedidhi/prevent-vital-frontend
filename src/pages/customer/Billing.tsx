@@ -33,9 +33,11 @@ const CustomerBilling = () => {
                         <div className="text-center md:text-left">
                             <p className="text-sm text-gray-500 font-medium uppercase tracking-wide mb-1">Current Tier</p>
                             <h3 className="text-4xl font-extrabold text-gray-900 capitalize">{(user as any)?.subscription?.plan || 'Free'} Plan</h3>
+                            {/* Hidden 2026-12-27 (Pro not on sale, see PRO_PLAN_ENABLED)
                             {(user as any)?.subscription?.plan === 'free' && (
                                 <p className="text-teal-600 font-medium mt-2">Upgrade for advanced features</p>
                             )}
+                            */}
                         </div>
 
                         <div className="h-12 w-px bg-gray-200 hidden md:block"></div>

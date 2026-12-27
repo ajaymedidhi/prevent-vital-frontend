@@ -94,7 +94,7 @@ function InviteModal({ open, onClose, onAdded }: any) {
         setLoading(true);
         const res = await api.post('/staff', { name, email, department: dept || 'Unassigned' });
         if (res.success) {
-          toast(`Added ${name} successfully! Temp password: ${res.credentials.tempPassword}`, 'success')
+          toast(res.credentials ? `Added ${name} successfully! Temp password: ${res.credentials.tempPassword}` : (res.message || `Updated ${name}`), 'success')
           setEmail('');
           setName('');
           setDept('');

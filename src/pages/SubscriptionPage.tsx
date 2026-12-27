@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
-import { PLANS, Plan } from '@/constants/plans';
+import { getVisiblePlans, getPlanGridClass, Plan } from '@/constants/plans';
 import SubscriptionCheckoutModal from '@/features/subscription/SubscriptionCheckoutModal';
 import { 
     Check, 
@@ -30,6 +30,7 @@ export const SubscriptionPage: React.FC = () => {
     // Current user subscription
     let currentPlan = (user as any)?.subscription?.plan || user?.subscriptionPlan || 'free';
     if (currentPlan.toLowerCase() === 'basic') currentPlan = 'free';
+    const visiblePlans = getVisiblePlans(currentPlan);
 
     const isCorporate = user?.customerType === 'corporate';
     const corporateName = (user as any)?.corporateSubscription?.name || 'your organisation';
@@ -100,8 +101,8 @@ export const SubscriptionPage: React.FC = () => {
                 )}
 
                 {/* Plan Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                    {PLANS.map((plan) => {
+                <div className={getPlanGridClass(visiblePlans.length)}>
+                    {visiblePlans.map((plan) => {
                         const isCurrentPlan = plan.id === currentPlan;
                         const isPopular = plan.popular && !isCurrentPlan;
 
@@ -210,7 +211,7 @@ export const SubscriptionPage: React.FC = () => {
                                             <Building2 className="w-4 h-4" />
                                             <span>Managed by Organisation</span>
                                         </div>
-                                    ) : (
+                                    ) : plan.buttonText && (
                                         <Button
                                             onClick={() => handleSelectPlan(plan)}
                                             style={{

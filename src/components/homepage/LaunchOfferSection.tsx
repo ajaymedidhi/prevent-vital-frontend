@@ -66,7 +66,7 @@ export const LaunchOfferSection: React.FC = () => {
 
                                 <div className="space-y-1">
                                     <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                                        Upgrade to Individual
+                                        Upgrade to Individual Pro
                                     </h3>
                                     <p className="text-white/85 text-xs sm:text-sm leading-relaxed max-w-lg">
                                         Designed for proactive individuals who want to track vascular age, catch emerging risks early, and stay ahead of chronic disease.
@@ -85,6 +85,12 @@ export const LaunchOfferSection: React.FC = () => {
                                             <Check className="w-3.5 h-3.5 text-emerald-300 stroke-[3]" />
                                         </div>
                                         <span>Wearable sync & longitudinal risk</span>
+                                    </div>
+                                    <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
+                                        <div className="w-5 h-5 rounded-full bg-emerald-400/25 border border-emerald-400/40 flex items-center justify-center shrink-0">
+                                            <Check className="w-3.5 h-3.5 text-emerald-300 stroke-[3]" />
+                                        </div>
+                                        <span>Yoga programs for diabetes, BP & heart health</span>
                                     </div>
                                     <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
                                         <div className="w-5 h-5 rounded-full bg-emerald-400/25 border border-emerald-400/40 flex items-center justify-center shrink-0">

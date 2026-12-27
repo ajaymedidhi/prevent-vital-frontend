@@ -21,7 +21,9 @@ export const PRODUCT_GOALS = [
     { value: 'stress', label: 'Stress' },
     { value: 'nutrition', label: 'Nutrition' },
     { value: 'deaddiction', label: 'Quit smoking / alcohol' },
-    { value: 'understand_health', label: 'Understand my health' }
+    { value: 'understand_health', label: 'Understand my health' },
+    { value: 'energy', label: 'Energy' },
+    { value: 'muscle_strength', label: 'Strength & muscle' }
 ];
 
 export const goalLabel = (id: string) => PRODUCT_GOALS.find(g => g.value === id)?.label;

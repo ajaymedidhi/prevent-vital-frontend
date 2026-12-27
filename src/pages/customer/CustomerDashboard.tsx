@@ -565,7 +565,8 @@ const CustomerDashboard = () => {
                                                 <Crown className="w-5 h-5" />
                                             </div>
                                             <p className="text-sm font-bold text-gray-900 mb-1">Score trend history is a Pro feature</p>
-                                            <p className="text-xs text-gray-500 mb-4 max-w-xs">Upgrade to see your full progress. <span className="font-semibold text-gray-700">{assessmentHistory.length - 1} more record{assessmentHistory.length - 1 > 1 ? 's' : ''} locked.</span></p>
+                                            <p className="text-xs text-gray-500 mb-4 max-w-xs">{/* Upgrade to see your full progress. */}<span className="font-semibold text-gray-700">{assessmentHistory.length - 1} more record{assessmentHistory.length - 1 > 1 ? 's' : ''} locked.</span></p>
+                                            {/* Hidden 2026-12-27 (Pro not on sale, see PRO_PLAN_ENABLED)
                                             <Button
                                                 size="sm"
                                                 onClick={() => navigate('/pricing')}
@@ -573,6 +574,7 @@ const CustomerDashboard = () => {
                                             >
                                                 <Crown className="w-3.5 h-3.5 mr-1.5" /> Upgrade to Pro
                                             </Button>
+                                            */}
                                         </div>
                                     </div>
                                 )}
@@ -600,7 +602,8 @@ const CustomerDashboard = () => {
 
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     {/* Left Column: Greeting, Health Status & Assessment Action */}
-                    <div className={!isCorporate && isFreePlan ? 'lg:col-span-7 space-y-4' : 'lg:col-span-12 space-y-4'}>
+                    {/* With the upgrade card: className={!isCorporate && isFreePlan ? 'lg:col-span-7 space-y-4' : 'lg:col-span-12 space-y-4'} */}
+                    <div className="lg:col-span-12 space-y-4">
                         <div className="flex flex-wrap items-center gap-2">
                             <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-xs font-semibold text-white/90">
                                 <Activity className="w-3.5 h-3.5 text-cyan-200" />
@@ -632,6 +635,7 @@ const CustomerDashboard = () => {
                     </div>
 
                     {/* Right Column: Embedded Upgrade Card (for Free Users) */}
+                    {/* Hidden 2026-12-27. To restore, uncomment this and the column width above.
                     {!isCorporate && isFreePlan && (
                         <div className="lg:col-span-5 bg-black/20 hover:bg-black/25 transition-all backdrop-blur-md rounded-2xl p-5 border border-white/20 flex flex-col justify-between gap-4 shadow-lg">
                             <div className="space-y-2">
@@ -645,7 +649,7 @@ const CustomerDashboard = () => {
 
                                 <div className="flex items-baseline justify-between">
                                     <h3 className="text-base sm:text-lg font-bold text-white">
-                                        Upgrade to Individual
+                                        Upgrade to Individual Pro
                                     </h3>
                                     <span className="text-xl font-extrabold text-amber-300">
                                         ₹999<span className="text-xs font-normal text-white/80">/yr</span>
@@ -660,6 +664,10 @@ const CustomerDashboard = () => {
                                     <li className="flex items-center gap-2">
                                         <Check className="w-3.5 h-3.5 text-emerald-300 stroke-[3] shrink-0" />
                                         <span>Wearable sync & longitudinal risk</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <Check className="w-3.5 h-3.5 text-emerald-300 stroke-[3] shrink-0" />
+                                        <span>Yoga programs for diabetes, BP & heart health</span>
                                     </li>
                                     <li className="flex items-center gap-2">
                                         <Check className="w-3.5 h-3.5 text-emerald-300 stroke-[3] shrink-0" />
@@ -689,6 +697,7 @@ const CustomerDashboard = () => {
                             </div>
                         </div>
                     )}
+                    */}
                 </div>
             </div>
 
@@ -1052,12 +1061,14 @@ const CustomerDashboard = () => {
                         </span>
                     </p>
                 </div>
+                {/* Hidden 2026-12-27 (Pro not on sale, see PRO_PLAN_ENABLED)
                 {userPlan === 'free' && (
                     <button onClick={() => navigate('/pricing')}
                         className="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-all duration-200">
                         <Crown className="w-3.5 h-3.5" /> Upgrade Plan
                     </button>
                 )}
+                */}
             </div>
 
             {/* Search + Category Filter */}
@@ -1172,10 +1183,12 @@ const CustomerDashboard = () => {
                                         {/* Action buttons */}
                                         <div className="flex gap-3">
                                             {isLocked ? (
+                                                null /* Hidden 2026-12-27 (Pro not on sale, see PRO_PLAN_ENABLED)
                                                 <Button onClick={() => navigate('/pricing')}
                                                     className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl font-bold py-5 text-white">
                                                     <Crown className="w-4 h-4 mr-2" /> Upgrade to {reqPlan?.charAt(0).toUpperCase() + reqPlan?.slice(1)}
                                                 </Button>
+                                                */
                                             ) : program.enrollmentStatus === 'not_enrolled' ? (
                                                 <Button
                                                     disabled={enrolling === program._id}
@@ -1930,10 +1943,12 @@ const CustomerDashboard = () => {
 
                                 {/* Action */}
                                 {selectedProgram.locked ? (
+                                    null /* Hidden 2026-12-27 (Pro not on sale, see PRO_PLAN_ENABLED)
                                     <Button onClick={() => { setSelectedProgram(null); navigate('/pricing'); }}
                                         className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-bold py-6">
                                         <Crown className="w-4 h-4 mr-2" /> Upgrade to Unlock
                                     </Button>
+                                    */
                                 ) : selectedProgram.enrollmentStatus === 'not_enrolled' ? (
                                     <Button disabled={enrolling === selectedProgram._id}
                                         onClick={() => { handleEnroll(selectedProgram._id); setSelectedProgram(null); }}

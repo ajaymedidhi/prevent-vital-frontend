@@ -1,12 +1,13 @@
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Gift, Smartphone } from 'lucide-react';
+import { APP_LINKS } from '@/constants/appLinks';
 
 // Public landing page for shared referral links (/refer/:code). The app has no deferred deep
 // linking, so the code is shown to enter after sign-up; "Open in the app" works when it's
 // already installed (preventvital://refer/CODE prefills it).
-const APP_STORE_URL = 'https://apps.apple.com/in/app/prevent-vital/id6781125644';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.preventvital.app';
+const APP_STORE_URL = APP_LINKS.ios;
+const PLAY_STORE_URL = APP_LINKS.android;
 const CODE = /^[A-Z2-9]{8}$/;
 
 const ReferralLanding = () => {

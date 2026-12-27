@@ -16,9 +16,10 @@ import {
     TrendingUp,
 } from 'lucide-react';
 import FadeInSection from '@/components/homepage/FadeInSection';
+import { APP_LINKS } from '@/constants/appLinks';
 
-const APP_STORE_URL = 'https://apps.apple.com/in/app/prevent-vital/id6781125644';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.preventvital.app';
+const APP_STORE_URL = APP_LINKS.ios;
+const PLAY_STORE_URL = APP_LINKS.android;
 
 const AppleLogo = () => (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff" aria-hidden="true">

@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Heart, Shield, Activity, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { APP_LINKS } from '@/constants/appLinks';
 
-const APP_STORE_URL = 'https://apps.apple.com/in/app/prevent-vital/id6781125644';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.preventvital.app';
+const APP_STORE_URL = APP_LINKS.ios;
+const PLAY_STORE_URL = APP_LINKS.android;
 
 const AppleLogo = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">

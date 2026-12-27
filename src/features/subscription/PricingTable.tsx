@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PLANS, Plan } from '@/constants/plans';
+import { getVisiblePlans, getPlanGridClass, Plan } from '@/constants/plans';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import SubscriptionCheckoutModal from './SubscriptionCheckoutModal';
@@ -17,6 +17,7 @@ const PricingTable = () => {
 
     let currentPlan = (user as any)?.subscription?.plan || user?.subscriptionPlan || 'free';
     if (currentPlan.toLowerCase() === 'basic') currentPlan = 'free';
+    const visiblePlans = getVisiblePlans(currentPlan);
 
     const isCorporate = user?.customerType === 'corporate';
 
@@ -48,8 +49,8 @@ const PricingTable = () => {
 
     return (
         <div className="py-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                {PLANS.map((plan) => {
+            <div className={getPlanGridClass(visiblePlans.length)}>
+                {visiblePlans.map((plan) => {
                     const isCurrentPlan = plan.id === currentPlan;
                     const isPopular = plan.popular && !isCurrentPlan;
 
@@ -152,7 +153,7 @@ const PricingTable = () => {
                                         <Building2 className="w-3.5 h-3.5" />
                                         <span>Managed by Organisation</span>
                                     </div>
-                                ) : (
+                                ) : plan.buttonText && (
                                     <Button
                                         onClick={() => handleSelectPlan(plan)}
                                         style={{ backgroundColor: plan.buttonColor || '#51A6CB' }}
